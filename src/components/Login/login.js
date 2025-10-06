@@ -1,11 +1,16 @@
 import { html } from "lit-html";
 import { ref } from "lit-html/directives/ref.js";
 import PasswordInput from "../PasswordInput";
+import { InputField } from "../InputField/InputField";
 import star from "./assets/star.svg?no-inline";
-let a;
 
 export default ({ onSubmit, error }) => {
-  const { r, update } = PasswordInput({ placeholder: 'your password', error });
+  const { r, update } = PasswordInput({ placeholder: "your password" });
+  const { r: inputRender, update: inputUpdate } = InputField({
+    placeholder: "hellowordl@gmail.com",
+    label: "Email address",
+    name: "email",
+  });
 
   return html`
     <div
@@ -17,18 +22,11 @@ export default ({ onSubmit, error }) => {
       >
         Log in
       </h1>
-      <form class="mb-[48px]" @submit=${(e) =>  onSubmit(e, update)}>
-        <label for="email" class="text-[14px] mb-[22px] block">
-          <span class="mb-[15px] inline-block">Email address</span>
-          <input
-            type="text"
-            placeholder="helloworld@gmail.com"
-            id="email"
-            name="email"
-            class="block text-base px-[16px] py-[18px] border border-[#D8DADC] w-full rounded-[10px] placeholder:opacity-50"
-          />
-        </label>
-
+      <form
+        class="mb-[48px]"
+        @submit=${(e) => onSubmit(e, update, inputUpdate)}
+      >
+        ${html`<div ${ref(inputRender)}></div>`}
         ${typeof PasswordInput === "function"
           ? html`<div class="mb-[15px]" ${ref(r)}></div>`
           : PasswordInput}

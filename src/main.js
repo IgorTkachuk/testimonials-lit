@@ -8,8 +8,9 @@ import { signIn } from "./supabase/authService";
 import { supabase } from "./supabase/client";
 
 let passwordError;
+let emailError;
 
-const handleSubmit = async (e, update) => {
+const handleSubmit = async (e, update, emailUpdate) => {
   e.preventDefault();
 
   const formData = new FormData(e.target);
@@ -26,12 +27,19 @@ const handleSubmit = async (e, update) => {
   // } catch (error) {
   //   console.error("Login error:", error.message);
   // }
-  if(!password){
-    passwordError = 'This field is required';
+  if (!password) {
+    passwordError = "This field is required";
   } else {
-    passwordError=""
+    passwordError = "";
   }
   update(passwordError);
+
+  if (!email) {
+    emailError = "This field is required";
+  } else {
+    emailError = "";
+  }
+  emailUpdate(emailError);
 };
 
 try {
@@ -48,7 +56,7 @@ try {
   console.log(error);
 }
 
-render(AuthLayout(Login({ onSubmit: handleSubmit})), document.body);
+render(AuthLayout(Login({ onSubmit: handleSubmit })), document.body);
 
 // import './style.css'
 // import javascriptLogo from './javascript.svg'
