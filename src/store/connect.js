@@ -18,6 +18,8 @@ export function connect(component, selector = (s) => s) {
     }
 
     return (el) => {
+      console.log("--->", el);
+      
       if (!el) return;
 
       container = el;

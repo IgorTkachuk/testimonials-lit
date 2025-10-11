@@ -5,6 +5,7 @@ export function createStore(initialState) {
   state = structuredClone(initialState);
 
   function getState() {
+    console.log(listeners)
     return state;
   }
 
@@ -16,7 +17,10 @@ export function createStore(initialState) {
   function subscribe(fn) {
     listeners.add(fn);
     fn(state);
-    return () => listeners.delete(fn);
+    return () => {
+      log("unsubscribe")
+      listeners.delete(fn);
+    }
   }
 
   return { getState, setState, subscribe };

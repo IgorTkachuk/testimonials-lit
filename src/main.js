@@ -9,6 +9,7 @@ import { addRoute, navigate, renderRoute } from "./router";
 import { appStore } from "./store";
 
 import { connect } from "./store";
+import { MainLayout } from './layouts/MainLayout';
 
 const ReactiveLogin = connect(Login, (s) => ({ error: s.error }));
 
@@ -95,7 +96,7 @@ const handleCreateUserSubmit = async (
 
 addRoute("/", AuthLayout(ReactiveLogin({ onSubmit: handleSubmit })));
 addRoute("/signup", AuthLayout(Signup({ onSubmit: handleCreateUserSubmit })));
-addRoute("/feed", MsgFeed());
+addRoute("/feed", MainLayout(MsgFeed()));
 
 appStore.subscribe(authStateCahnge);
 
